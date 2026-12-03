@@ -11,6 +11,7 @@ import java.sql.PreparedStatement;
 import java.sql.CallableStatement;
 import java.sql.Types;
 
+import model.Amount;
 import model.Product;
 
 public class ProductDaoImplJDBC implements ProductDao {
@@ -86,13 +87,57 @@ public class ProductDaoImplJDBC implements ProductDao {
 	@Override
 	public ArrayList<Product> getInventory() throws SQLException {
 		// TODO RA2-ISSUE-07: executar SELECT ordenat i convertir cada fila en Product amb mapProduct().
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta d'inventari i recorregut de ResultSet.");
+		ArrayList<Product> products = new ArrayList<>();
+		
+		String sql = """
+				
+				SELECT id, name, wholesaler_price, available, stock FROM products
+				ORDER BY name ASC
+				
+				""";
+		
+		try(PreparedStatement ps = requireConnection().prepareStatement(sql)){
+			
+			try(ResultSet resultSet = ps.executeQuery()){		
+				
+				while(resultSet.next()) {
+					
+					products.add(mapProduct(resultSet));
+					
+				}
+			}
+		}
+		
+		return products;
+		
+		//throw pending("RA2-ISSUE-07 pendent: implementa consulta d'inventari i recorregut de ResultSet.");
 	}
 
 	@Override
 	public Product findProductByName(String name) throws SQLException {
 		// TODO RA2-ISSUE-07: buscar per nom amb PreparedStatement i retornar null si no hi ha resultat.
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta parametritzada per nom.");
+		
+		String sql = """
+				SELECT id, name, wholesaler_price, available, stock
+				FROM products
+				WHERE name = ?
+				""";
+		
+		try(PreparedStatement ps = requireConnection().prepareStatement(sql)){
+			ps.setString(1, sql);
+		
+			try(ResultSet resultSet = ps.executeQuery()){
+				
+				if(resultSet.next()) {
+					return mapProduct(resultSet);
+				}
+				
+				return null;
+			}
+		
+		}
+		
+		//throw pending("RA2-ISSUE-07 pendent: implementa consulta parametritzada per nom.");
 	}
 
 	@Override
@@ -175,7 +220,20 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	private Product mapProduct(ResultSet resultSet) throws SQLException {
 		// TODO RA2-ISSUE-07: crear Product amb name, wholesaler_price, available, stock i assignar id.
-		throw pending("RA2-ISSUE-07 pendent: implementa mapatge de ResultSet a Product.");
+		
+		
+		Product producto = new Product(
+				resultSet.getString("name"),
+				new Amount(resultSet.getDouble("wholesaler_price")),
+				resultSet.getBoolean("available"),
+				resultSet.getInt("stock")
+				);
+		
+		
+		producto.setId(resultSet.getInt("id"));
+		
+		return producto;
+		//throw pending("RA2-ISSUE-07 pendent: implementa mapatge de ResultSet a Product.");
 	}
 
 	private SQLFeatureNotSupportedException pending(String message) {
