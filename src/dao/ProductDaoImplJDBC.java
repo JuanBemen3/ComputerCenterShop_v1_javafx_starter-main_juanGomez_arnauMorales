@@ -8,6 +8,8 @@ import java.sql.SQLFeatureNotSupportedException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.sql.PreparedStatement;
+import java.sql.CallableStatement;
+import java.sql.Types;
 
 import model.Amount;
 import model.Product;
@@ -44,7 +46,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 		// TODO RA2-ISSUE-03: crear products, inventory_history i l'alias STOCK_ALERT_LIMIT.
 		// Pista: resol-ho amb Statement i try-with-resources, i afegeix seed inicial si la taula es buida.
 		String sqlProducts = """
-		        CREATE TABLE IF NOT EXISTS products (
+				CREATE TABLE IF NOT EXISTS products (
 		            id IDENTITY PRIMARY KEY,
 		            name VARCHAR(80) NOT NULL UNIQUE,
 		            wholesaler_price DECIMAL(10,2) NOT NULL,
@@ -53,7 +55,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 		        )
 		        """;
 
-		    String sqlHistory = """
+		String sqlHistory = """
 		        CREATE TABLE IF NOT EXISTS inventory_history (
 		            id IDENTITY PRIMARY KEY,
 		            product_id BIGINT NOT NULL,
@@ -64,18 +66,22 @@ public class ProductDaoImplJDBC implements ProductDao {
 		        )
 		        """;
 
-		    /*String sqlInsert = """
+		/*String sqlInsert = """
 		        INSERT INTO products(name, wholesaler_price, available, stock)
 		        VALUES
 		            ('SSD 1TB', 60.00, TRUE, 8),
 		            ('RAM 32GB', 90.50, TRUE, 3),
 		            ('Teclat mecanic', 45.00, TRUE, 6)
 		        """;*/
+		    
+		String CREATE_STOCK_FUNCTION =
+				"CREATE ALIAS IF NOT EXISTS STOCK_ALERT_LIMIT FOR \"dao.ProductDaoImplJDBC.stockAlertLimit\"";
 
 		    try (Statement stmt = conn.createStatement()) {
 		        stmt.execute(sqlProducts);
 		        stmt.execute(sqlHistory);
 		        //stmt.execute(sqlInsert);
+		        stmt.execute(CREATE_STOCK_FUNCTION);
 		    }
 	            
 		//throw pending("RA2-ISSUE-03 pendent: implementa DDL i inicialitzacio de l'esquema.");
@@ -198,7 +204,17 @@ public class ProductDaoImplJDBC implements ProductDao {
 	@Override
 	public boolean evaluateStockAlertWithProcedure(int stock) throws SQLException {
 		// TODO RA2-ISSUE-10: cridar STOCK_ALERT_LIMIT amb CallableStatement i parametre d'entrada.
-		throw pending("RA2-ISSUE-10 pendent: implementa procediment o alias amb CallableStatement.");
+		String sql = "{ ? = call STOCK_ALERT_LIMIT(?) }";
+
+	    try (CallableStatement call = requireConnection().prepareCall(sql)) {
+	        call.registerOutParameter(1, Types.INTEGER);
+	        call.setInt(2, stock);
+	        call.execute();
+
+	        return call.getInt(1) == 1;
+	    }
+		
+		//throw pending("RA2-ISSUE-10 pendent: implementa procediment o alias amb CallableStatement.");
 	}
 
 	public static int stockAlertLimit(int stock) {

@@ -58,7 +58,7 @@ Marcamos una tarea cuando la prueba y el rastro en el repositorio estén recogid
 
 - [X] [RA2-ISSUE-08 · Cierre de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
 - [ ] [RA2-ISSUE-09 · Transacciones](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
-- [ ] [RA2-ISSUE-10 · Procedimiento con parámetros](issues/RA2-ISSUE-10-procediment-parametres.md)
+- [X] [RA2-ISSUE-10 · Procedimiento con parámetros](issues/RA2-ISSUE-10-procediment-parametres.md)
 - [ ] [RA2-ISSUE-11 · Errores de conexión y operaciones](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
 ### M4 · Documentación y cierre
@@ -158,7 +158,7 @@ Duplicad este bloque para cada *issue* que completéis. Escribid con vuestras pr
 - Decisión aplicada: Utilizar SELECT para consultar los productos, PreparedStatement para buscar por nombre y mapProduct() para convertir los resultados en objetos Product.
 - Cambios realizados: he implementado los métodos getInventory(), findProductByName() y mapProduct() en archivo src/dao/ProductDaoImplJDBC.java.
 - Prueba realizada: He comprobado que la consulta devuelve los productos guardados y que los resultados se transforman correctamente en objetos Product.
-- *Commit*:
+- *Commit*: (commit issue 7)
 - Explicación individual: El ResultSet contiene las filas que devuelve la consulta. Con next() avanzamos por cada fila y mapProduct() utiliza sus datos para crear un Product. Para buscar por nombre usamos un parámetro en PreparedStatement.
 - Uso de IA: Hemos utilizado ChatGPT como apoyo para entender ResultSet, PreparedStatement y mapProduct. Después hemos comprobado el funcionamiento de los métodos en el proyecto.
 
@@ -174,6 +174,17 @@ Duplicad este bloque para cada *issue* que completéis. Escribid con vuestras pr
 - Explicación individual: try-with-resources cierra automáticamente los recursos al terminar el bloque, incluso si se produce un error. En las consultas primero se cierra el ResultSet y después el PreparedStatement. La conexión permanece abierta mientras el servicio la necesita y se cierra al terminar la aplicación.
 - Uso de IA: He utilizado ChatGPT como apoyo para revisar el cierre de los recursos JDBC y entender el ciclo de vida de la conexión. Después he contrastado la explicación con el código del proyecto.
 
+### RA2-ISSUE-10 · [Implementar procediment o alias amb parametres]
+- Estado: comprobado.
+- Persona que la ha iniciado: Arnau
+- Problema inicial: Faltava crear l'àlies STOCK_ALERT_LIMIT a H2 i implementar la seva crida des de Java per comprovar si l'estoc d'un producte és inferior a 5 unitats.
+- Decisión aplicada: Utilitzar CREATE ALIAS IF NOT EXISTS per associar STOCK_ALERT_LIMIT amb el mètode stockAlertLimit(int stock) i CallableStatement per executar la funció.
+- Cambios realizados: S'ha modificat el fitxer ProductDaoImplJDBC.java. Dins d'initSchema() s'ha creat l'àlies STOCK_ALERT_LIMIT. S'ha implementat el mètode stockAlertLimit() per retornar 1 si l'estoc és inferior a 5 i si no es retornar 0. També s'ha implementat evaluateStockAlertWithProcedure() amb CallableStatement per retornar el resultat com a booleà.
+- Prueba realizada: Hem utilizat els productes que ya tenim a la taula de productes un amb un stock superior a 5 i un altre amb stock inferior per confirmar que els missatges apareixen correctament.
+- Evidencia: [pendent d'afegir la captura de la prova]
+- Commit o pull request: (Commit ISSUE10 complet)
+- Explicación individual: He creat un àlies a H2 que permet cridar un mètode Java des de SQL. Amb CallableStatement envio l'estoc al segon paràmetre i recupero el resultat enter del primer. Si el resultat és 1, el mètode retorna true i s'activa l'alerta d'estoc baix. Si és 0, retorna false.
+- Uso de IA, si lo ha habido: Hem utilitzat ChatGPT com a suport per entendre la creació de l'àlies i la crida amb CallableStatemen.
 
 ## Pruebas que debemos poder repetir
 
