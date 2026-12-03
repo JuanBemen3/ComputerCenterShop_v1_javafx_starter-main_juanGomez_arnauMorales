@@ -57,7 +57,7 @@ Marcamos una tarea cuando la prueba y el rastro en el repositorio estén recogid
 ### M3 · Robustez JDBC
 
 - [X] [RA2-ISSUE-08 · Cierre de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
-- [ ] [RA2-ISSUE-09 · Transacciones](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
+- [X] [RA2-ISSUE-09 · Transacciones](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
 - [X] [RA2-ISSUE-10 · Procedimiento con parámetros](issues/RA2-ISSUE-10-procediment-parametres.md)
 - [ ] [RA2-ISSUE-11 · Errores de conexión y operaciones](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
@@ -173,6 +173,17 @@ Duplicad este bloque para cada *issue* que completéis. Escribid con vuestras pr
 - *Commit*:(FINALIZACION ISSUE 08)
 - Explicación individual: try-with-resources cierra automáticamente los recursos al terminar el bloque, incluso si se produce un error. En las consultas primero se cierra el ResultSet y después el PreparedStatement. La conexión permanece abierta mientras el servicio la necesita y se cierra al terminar la aplicación.
 - Uso de IA: He utilizado ChatGPT como apoyo para revisar el cierre de los recursos JDBC y entender el ciclo de vida de la conexión. Después he contrastado la explicación con el código del proyecto.
+
+### RA2-ISSUE-09 · [Implementar transaccio commit/rollback]
+
+- Estado: revisado.
+- Persona que la ha iniciado: Juan
+- Problema inicial: Faltaba implementar el cambio de stock junto con su registro en inventory_history dentro de una misma transacción.
+- Decisión aplicada: Desactivar autoCommit, actualizar el stock e insertar el historial usando la misma conexión. Confirmar con commit si todo va bien, deshacer con rollback si ocurre un error y restaurar el valor anterior de autoCommit.
+- Cambios realizados: He implementado el método registerStockChange() en src/dao/ProductDaoImplJDBC.java. El método busca el producto, calcula el nuevo stock, registra la acción y la cantidad en inventory_history y cierra las sentencias y resultados con try-with-resources.
+- *Commit*: FINALIZACION ISSUE_09
+- Explicación individual: La transacción agrupa la actualización del stock y la inserción del historial. Con commit se confirman las dos operaciones; con rollback se deshacen si ocurre un error. En finally se restaura el valor original de autoCommit.
+- Uso de IA: Hemos utilizado ChatGPT como apoyo para entender las transacciones JDBC y revisar el uso de commit, rollback y autoCommit. Después hemos comprobado el comportamiento en el proyecto.
 
 ### RA2-ISSUE-10 · [Implementar procediment o alias amb parametres]
 - Estado: comprobado.
