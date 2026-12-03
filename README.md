@@ -56,7 +56,7 @@ Marcamos una tarea cuando la prueba y el rastro en el repositorio estén recogid
 
 ### M3 · Robustez JDBC
 
-- [ ] [RA2-ISSUE-08 · Cierre de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
+- [X] [RA2-ISSUE-08 · Cierre de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
 - [ ] [RA2-ISSUE-09 · Transacciones](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
 - [X] [RA2-ISSUE-10 · Procedimiento con parámetros](issues/RA2-ISSUE-10-procediment-parametres.md)
 - [ ] [RA2-ISSUE-11 · Errores de conexión y operaciones](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
@@ -161,6 +161,18 @@ Duplicad este bloque para cada *issue* que completéis. Escribid con vuestras pr
 - *Commit*: (commit issue 7)
 - Explicación individual: El ResultSet contiene las filas que devuelve la consulta. Con next() avanzamos por cada fila y mapProduct() utiliza sus datos para crear un Product. Para buscar por nombre usamos un parámetro en PreparedStatement.
 - Uso de IA: Hemos utilizado ChatGPT como apoyo para entender ResultSet, PreparedStatement y mapProduct. Después hemos comprobado el funcionamiento de los métodos en el proyecto.
+
+### RA2-ISSUE-08 · [Tancar recursos JDBC]
+
+- Estado: revisado.
+- Persona que la ha iniciado: Juan
+- Problema inicial: la issue me pide revisar que todo se cierre correctamente
+- Decisión aplicada: utilizando el  try-with-resources se cerrara automáticamente los Statement, PreparedStatement y ResultSet, al finalizar la ejecucion de estos bloques
+- Cambios realizados: no se han realizado cambios ya que todo se cerraba correctamente con el try-with-resources
+- Prueba realizada: He revisado que cada sentencia y cada resultado se cierran al salir de su try-with-resources, y que al cerrar la aplicación se llama a disconnect() para cerrar la conexión.
+- *Commit*:(FINALIZACION ISSUE 08)
+- Explicación individual: try-with-resources cierra automáticamente los recursos al terminar el bloque, incluso si se produce un error. En las consultas primero se cierra el ResultSet y después el PreparedStatement. La conexión permanece abierta mientras el servicio la necesita y se cierra al terminar la aplicación.
+- Uso de IA: He utilizado ChatGPT como apoyo para revisar el cierre de los recursos JDBC y entender el ciclo de vida de la conexión. Después he contrastado la explicación con el código del proyecto.
 
 ### RA2-ISSUE-10 · [Implementar procediment o alias amb parametres]
 - Estado: comprobado.
