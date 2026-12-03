@@ -121,7 +121,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 				""";
 		
 		try(PreparedStatement ps = requireConnection().prepareStatement(sql)){
-			ps.setString(1, sql);
+			ps.setString(1, name);
 		
 			try(ResultSet resultSet = ps.executeQuery()){
 				
