@@ -27,7 +27,10 @@ public class ProductDaoImplJDBC implements ProductDao {
 		String user = System.getProperty("computercenter.db.user", DEFAULT_USER);
 		String password = System.getProperty("computercenter.db.password", DEFAULT_PASSWORD);
 		
-		conn = DriverManager.getConnection(DEFAULT_DB_URL, DEFAULT_USER, DEFAULT_PASSWORD);
+		try{conn = DriverManager.getConnection(DEFAULT_DB_URL, DEFAULT_USER, DEFAULT_PASSWORD);
+		} catch (SQLException e) {
+			throw new SQLException("No s'ha pogut connectar amb la base de dades.", e);
+		    }
 
 		// TODO RA2-ISSUE-02: obrir la connexio amb DriverManager i guardar-la a conn.
 		// Pista: usa url, user i password, i comprova com es declara el connector al pom.xml.
@@ -38,6 +41,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 	public void disconnect() throws SQLException {
 		if (conn != null && !conn.isClosed()) {
 			conn.close();
+			System.out.println("Connexio tancada: " + conn.isClosed());
 		}
 	}
 
