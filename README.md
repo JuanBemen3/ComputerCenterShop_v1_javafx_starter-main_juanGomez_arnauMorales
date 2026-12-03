@@ -52,11 +52,11 @@ Marcamos una tarea cuando la prueba y el rastro en el repositorio estén recogid
 - [X] [RA2-ISSUE-04 · Inserción de datos](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
 - [X] [RA2-ISSUE-05 · Actualización de stock](issues/RA2-ISSUE-05-actualitzar-estoc.md)
 - [X] [RA2-ISSUE-06 · Eliminación controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
-- [ ] [RA2-ISSUE-07 · Consultas y resultados](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
+- [X] [RA2-ISSUE-07 · Consultas y resultados](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
 ### M3 · Robustez JDBC
 
-- [ ] [RA2-ISSUE-08 · Cierre de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
+- [X] [RA2-ISSUE-08 · Cierre de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
 - [ ] [RA2-ISSUE-09 · Transacciones](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
 - [ ] [RA2-ISSUE-10 · Procedimiento con parámetros](issues/RA2-ISSUE-10-procediment-parametres.md)
 - [ ] [RA2-ISSUE-11 · Errores de conexión y operaciones](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
@@ -149,6 +149,31 @@ Duplicad este bloque para cada *issue* que completéis. Escribid con vuestras pr
 - Prueba realizada: Hem afegit un registre d'historial de prova al producte SSD 1TB i hem comprovat que l'aplicació impedeix eliminar-lo.
 - Explicación individual: He utilitzat DELETE amb un paràmetre per eliminar el producte pel nom i executeUpdate() per retornar les files afectades.
 - Uso de IA: Hem utilitzat ChatGPT per veure com implementar un historial a un producte.
+
+### RA2-ISSUE-07 · [Implementar consultes i resultats]
+
+- Estado: comprobado.
+- Persona que la ha iniciado: Juan
+- Problema inicial: Faltaba implementar la consulta del inventario y la búsqueda de productos por nombre.
+- Decisión aplicada: Utilizar SELECT para consultar los productos, PreparedStatement para buscar por nombre y mapProduct() para convertir los resultados en objetos Product.
+- Cambios realizados: he implementado los métodos getInventory(), findProductByName() y mapProduct() en archivo src/dao/ProductDaoImplJDBC.java.
+- Prueba realizada: He comprobado que la consulta devuelve los productos guardados y que los resultados se transforman correctamente en objetos Product.
+- *Commit*:
+- Explicación individual: El ResultSet contiene las filas que devuelve la consulta. Con next() avanzamos por cada fila y mapProduct() utiliza sus datos para crear un Product. Para buscar por nombre usamos un parámetro en PreparedStatement.
+- Uso de IA: Hemos utilizado ChatGPT como apoyo para entender ResultSet, PreparedStatement y mapProduct. Después hemos comprobado el funcionamiento de los métodos en el proyecto.
+
+### RA2-ISSUE-08 · [Tancar recursos JDBC]
+
+- Estado: revisado.
+- Persona que la ha iniciado: Juan
+- Problema inicial: la issue me pide revisar que todo se cierre correctamente
+- Decisión aplicada: utilizando el  try-with-resources se cerrara automáticamente los Statement, PreparedStatement y ResultSet, al finalizar la ejecucion de estos bloques
+- Cambios realizados: no se han realizado cambios ya que todo se cerraba correctamente con el try-with-resources
+- Prueba realizada: He revisado que cada sentencia y cada resultado se cierran al salir de su try-with-resources, y que al cerrar la aplicación se llama a disconnect() para cerrar la conexión.
+- *Commit*:(FINALIZACION ISSUE 08)
+- Explicación individual: try-with-resources cierra automáticamente los recursos al terminar el bloque, incluso si se produce un error. En las consultas primero se cierra el ResultSet y después el PreparedStatement. La conexión permanece abierta mientras el servicio la necesita y se cierra al terminar la aplicación.
+- Uso de IA: He utilizado ChatGPT como apoyo para revisar el cierre de los recursos JDBC y entender el ciclo de vida de la conexión. Después he contrastado la explicación con el código del proyecto.
+
 
 ## Pruebas que debemos poder repetir
 
