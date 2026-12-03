@@ -52,7 +52,7 @@ Marcamos una tarea cuando la prueba y el rastro en el repositorio estén recogid
 - [X] [RA2-ISSUE-04 · Inserción de datos](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
 - [X] [RA2-ISSUE-05 · Actualización de stock](issues/RA2-ISSUE-05-actualitzar-estoc.md)
 - [X] [RA2-ISSUE-06 · Eliminación controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
-- [ ] [RA2-ISSUE-07 · Consultas y resultados](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
+- [X] [RA2-ISSUE-07 · Consultas y resultados](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
 ### M3 · Robustez JDBC
 
@@ -149,6 +149,20 @@ Duplicad este bloque para cada *issue* que completéis. Escribid con vuestras pr
 - Prueba realizada: Hem afegit un registre d'historial de prova al producte SSD 1TB i hem comprovat que l'aplicació impedeix eliminar-lo.
 - Explicación individual: He utilitzat DELETE amb un paràmetre per eliminar el producte pel nom i executeUpdate() per retornar les files afectades.
 - Uso de IA: Hem utilitzat ChatGPT per veure com implementar un historial a un producte.
+
+### RA2-ISSUE-07 · [Implementar consultes i resultats]
+
+- Estado: comprobado.
+- Persona que la ha iniciado: Juan
+- Problema inicial: Faltaba implementar la consulta del inventario y la búsqueda de productos por nombre.
+- Decisión aplicada: Utilizar SELECT para consultar los productos, PreparedStatement para buscar por nombre y mapProduct() para convertir los resultados en objetos Product.
+- Cambios realizados: he implementado los métodos getInventory(), findProductByName() y mapProduct() en archivo src/dao/ProductDaoImplJDBC.java.
+- Prueba realizada: He comprobado que la consulta devuelve los productos guardados y que los resultados se transforman correctamente en objetos Product.
+- *Commit*:
+- Explicación individual: El ResultSet contiene las filas que devuelve la consulta. Con next() avanzamos por cada fila y mapProduct() utiliza sus datos para crear un Product. Para buscar por nombre usamos un parámetro en PreparedStatement.
+- Uso de IA: Hemos utilizado ChatGPT como apoyo para entender ResultSet, PreparedStatement y mapProduct. Después hemos comprobado el funcionamiento de los métodos en el proyecto.
+
+
 
 ## Pruebas que debemos poder repetir
 
