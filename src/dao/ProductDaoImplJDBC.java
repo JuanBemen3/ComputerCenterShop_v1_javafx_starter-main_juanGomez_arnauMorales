@@ -202,7 +202,65 @@ public class ProductDaoImplJDBC implements ProductDao {
 	@Override
 	public void registerStockChange(String name, int unitsToAdd) throws SQLException {
 		// TODO RA2-ISSUE-09: desactivar autoCommit, actualitzar estoc, inserir historial, commit o rollback.
-		throw pending("RA2-ISSUE-09 pendent: implementa transaccio commit/rollback.");
+		
+		Connection conect = requireConnection();
+		boolean commitPrevio = conect.getAutoCommit();
+		
+		try {
+			conect.setAutoCommit(false);//los cambios quedaran pendientes hasta que se haga el commit
+			
+			String sql = "SELECT id, stock FROM products WHERE name = ?";
+			long productId; //long porque es la tabla esta como BIGINT
+			int currentStock;
+			
+			try(PreparedStatement ps = conect.prepareStatement(sql)){
+				ps.setString(1, name);
+				
+				try(ResultSet resultSet = ps.executeQuery()){
+					
+					if(!resultSet.next()) {
+						throw new SQLException("no existe el producto: " + name);
+					}
+					productId = resultSet.getLong("id");
+					currentStock =  resultSet.getInt("stock");
+				}
+			}
+			
+			int newStock = currentStock + unitsToAdd;
+			
+			if (newStock < 0 ) {
+				throw new SQLException("el stock no puede quedar por debajo de 0");
+			}
+			
+			int updatedRows = updateStock(name, newStock);
+			
+			if (updatedRows != 1) {
+				throw new SQLException("No se pudo actualizar el stock");
+			}
+			
+			String sqlHistorial = """
+					
+					INSERT INTO inventory_history (product_id, action, quantity)
+					VALUES(?,?,?)
+					
+					""";
+			
+			try(PreparedStatement ps = conect.prepareStatement(sqlHistorial)){
+				ps.setLong(1, productId);
+				ps.setString(2, unitsToAdd > 0 ? "ADD" : "REMOVE");
+				ps.setInt(3, Math.abs(unitsToAdd)); // no permite convertir el resultado negativo en positivo para evitar que este el - ya que se entiende con el REMOVE
+				ps.executeUpdate();
+			}
+			
+			conect.commit();//confirmo los cambios realizados
+		} catch(SQLException e) {
+			conect.rollback();//si hay un error, se deshara cualquier cambio hecho
+			throw e;
+		}finally {
+			conect.setAutoCommit(commitPrevio);//se restaura el autocommit que se hizo al inicio
+		}
+		
+		//throw pending("RA2-ISSUE-09 pendent: implementa transaccio commit/rollback.");
 	}
 
 	@Override
