@@ -59,7 +59,7 @@ Marcamos una tarea cuando la prueba y el rastro en el repositorio estén recogid
 - [X] [RA2-ISSUE-08 · Cierre de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
 - [X] [RA2-ISSUE-09 · Transacciones](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
 - [X] [RA2-ISSUE-10 · Procedimiento con parámetros](issues/RA2-ISSUE-10-procediment-parametres.md)
-- [ ] [RA2-ISSUE-11 · Errores de conexión y operaciones](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
+- [X] [RA2-ISSUE-11 · Errores de conexión y operaciones](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
 ### M4 · Documentación y cierre
 
@@ -196,6 +196,18 @@ Duplicad este bloque para cada *issue* que completéis. Escribid con vuestras pr
 - Commit o pull request: (Commit ISSUE10 complet)
 - Explicación individual: He creat un àlies a H2 que permet cridar un mètode Java des de SQL. Amb CallableStatement envio l'estoc al segon paràmetre i recupero el resultat enter del primer. Si el resultat és 1, el mètode retorna true i s'activa l'alerta d'estoc baix. Si és 0, retorna false.
 - Uso de IA, si lo ha habido: Hem utilitzat ChatGPT com a suport per entendre la creació de l'àlies i la crida amb CallableStatemen.
+
+### RA2-ISSUE-11 · [Millorar errors de connexio i operacions]
+- Estado: comprobado
+- Persona que la ha iniciado: Arnau
+- Problema inicial: Els missatges d'error no diferenciaven els errors de connexió, SQL i validació, i la connexió podia quedar oberta si fallava.
+- Decisión aplicada: Configurar la connexió i gestionar les excepcions amb try-catch, mostrant missatges d'error especifics.
+- Cambios realizados: S'ha modificat connect() de ProductDaoImplJDBC.java per utilitzar url, user i password i mostrar l'excepció amb un missatge de connexió. A ProductJdbcService.java i ComputerCenterShopFxApp.java s'ha afegit el tancament de la connexió si falla. A ShopController.java s'ha modificat showError() per diferenciar els errors de dades, validació i SQL.
+- Prueba realizada: Hem provat una URL incorrecta, la inserció d'un producte duplicat, un estoc amb text i un estoc negatiu. També hem comprovat que, en tancar l'aplicació després d'una connexió correcta, disconnect() s'executa i conn.isClosed() retorna true.
+- Evidencia: [pendent d'afegir la captura de la prova]
+- Commit o pull request: (commit ISSUE11 complet).
+- Explicación individual: He utilitzat try-catch per gestionar els errors i mostrar missatges segons el tipus d'excepció. Amb throw e o passant l'excepció original a SQLException es conserva la causa de l'error. Si falla la inicialització, s'intenta tancar la connexió abans de propagar l'excepció.
+- Uso de IA, si lo ha habido: Hem utilitzat ChatGPT per consultar com funciona y obre les BD el gesto H2.
 
 ## Pruebas que debemos poder repetir
 
