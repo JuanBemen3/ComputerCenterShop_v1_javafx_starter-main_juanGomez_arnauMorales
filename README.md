@@ -264,6 +264,33 @@ La persistencia se realiza en una base de datos relacional H2 y el acceso a ella
 - Explicación individual: La documentación permite saber qué se necesita para iniciar el proyecto, cómo se conecta a H2 y qué operaciones JDBC se han implementado. También deja claro que la práctica utiliza una base de datos relacional con JDBC.
 - Uso de IA: Se utilizó ChatGPT como apoyo para redactar el apartado. La información técnica se contrastó con el pom.xml y el código del proyecto.
 
+## RA2-ISSUE-13 · Preparar la entrega de la práctica integradora
+
+- Estado: pruebas funcionales realizadas; evidencias preparadas para incorporar al repositorio.
+- Persona que la ha iniciado: Juan.
+- Problema inicial: Faltaba reunir en un mismo lugar las pruebas de funcionamiento y explicar las decisiones JDBC de la práctica.
+- Decisión aplicada: Comprobar las operaciones principales desde la aplicación JavaFX conectada a H2 y registrar los resultados con capturas.
+- Cambios realizados: Se documentan los resultados de las pruebas, las decisiones JDBC y las evidencias de la ejecución.
+- Prueba realizada: Se inició la aplicación, se conectó con H2 y se comprobó la consulta del inventario. Se insertó el producto `prueba issue 13` con precio 10 y stock 4; se actualizó el stock a 6 y después a 8 mediante una transacción. También se probó un cambio inválido de -9 unidades, que mostró un error y mantuvo el stock en 8. La alerta indicó stock suficiente con 8 unidades y stock bajo con 4. El borrado de un producto con historial fue bloqueado; otro producto sin historial se eliminó correctamente. Tras reiniciar la aplicación, el producto de prueba seguía guardado y el eliminado no reapareció. Al cerrar la aplicación, la consola mostró `Connexio tancada: true` y `BUILD SUCCESS`.
+- Evidencia:
+
+| Comprobación | Resultado | Captura |
+| --- | --- | --- |
+| Conexión e inventario | H2 conectado; inventario cargado | [Inventario](capturas_issues/issue13/01-inventario-conectado.webp) |
+| Inserción | Producto de prueba insertado con stock 4 | [Inserción](capturas_issues/issue13/02-insercion-producto.webp) |
+| Actualización | Stock cambiado de 4 a 6 | [Actualización](capturas_issues/issue13/03-actualizacion-stock.webp) |
+| Transacción correcta | Stock cambiado de 6 a 8 y operación confirmada | [Transacción](capturas_issues/issue13/04-transaccion-confirmada.webp) |
+| Error controlado | Se rechazó el stock negativo; permaneció en 8 | [Error controlado](capturas_issues/issue13/05-transaccion-error-controlado.webp) |
+| Alerta sin stock bajo | Con stock 8, la aplicación indicó stock suficiente | [Stock suficiente](capturas_issues/issue13/06-alerta-stock-suficiente.webp) |
+| Alerta de stock bajo | Con stock 4, se mostró la alerta | [Stock bajo](capturas_issues/issue13/07-alerta-stock-bajo.webp) |
+| Borrado con historial | El producto no se eliminó por tener historial asociado | [Borrado bloqueado](capturas_issues/issue13/08-borrado-bloqueado-historial.webp) |
+| Borrado correcto | Se eliminó una fila de producto sin historial | [Borrado correcto](capturas_issues/issue13/09-borrado-correcto.webp) |
+| Persistencia | El producto insertado seguía presente tras reiniciar | [Persistencia](capturas_issues/issue13/10-persistencia-tras-reinicio.webp) |
+| Cierre de conexión | La consola mostró `Connexio tancada: true` y `BUILD SUCCESS` | [Cierre y compilación](capturas_issues/issue13/11-cierre-conexion-build-success.webp) |
+
+- *Commit* o *pull request*: (Finalizacion issue13)
+- Uso de IA: Se utilizó ChatGPT como apoyo para organizar la documentación. Las pruebas se realizaron en la aplicación del proyecto y sus resultados se registraron en las capturas.
+
 ## Pruebas que debemos poder repetir
 
 | Caso que comprobamos | Datos o condiciones iniciales | Resultado observado | Evidencia |
