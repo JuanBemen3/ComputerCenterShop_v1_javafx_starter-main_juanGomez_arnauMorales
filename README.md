@@ -266,7 +266,7 @@ La persistencia se realiza en una base de datos relacional H2 y el acceso a ella
 
 ## RA2-ISSUE-13 · Preparar la entrega de la práctica integradora
 
-- Estado: pruebas funcionales realizadas; evidencias preparadas para incorporar al repositorio.
+- Estado: pruebas funcionales realizadas y evidencias incluidas en el repositorio.
 - Persona que la ha iniciado: Juan.
 - Problema inicial: Faltaba reunir en un mismo lugar las pruebas de funcionamiento y explicar las decisiones JDBC de la práctica.
 - Decisión aplicada: Comprobar las operaciones principales desde la aplicación JavaFX conectada a H2 y registrar los resultados con capturas.
@@ -276,30 +276,20 @@ La persistencia se realiza en una base de datos relacional H2 y el acceso a ella
 
 | Comprobación | Resultado | Captura |
 | --- | --- | --- |
-| Conexión e inventario | H2 conectado; inventario cargado | [Inventario](capturas_issues/issue13/01-inventario-conectado.webp) |
-| Inserción | Producto de prueba insertado con stock 4 | [Inserción](capturas_issues/issue13/02-insercion-producto.webp) |
-| Actualización | Stock cambiado de 4 a 6 | [Actualización](capturas_issues/issue13/03-actualizacion-stock.webp) |
-| Transacción correcta | Stock cambiado de 6 a 8 y operación confirmada | [Transacción](capturas_issues/issue13/04-transaccion-confirmada.webp) |
-| Error controlado | Se rechazó el stock negativo; permaneció en 8 | [Error controlado](capturas_issues/issue13/05-transaccion-error-controlado.webp) |
-| Alerta sin stock bajo | Con stock 8, la aplicación indicó stock suficiente | [Stock suficiente](capturas_issues/issue13/06-alerta-stock-suficiente.webp) |
-| Alerta de stock bajo | Con stock 4, se mostró la alerta | [Stock bajo](capturas_issues/issue13/07-alerta-stock-bajo.webp) |
-| Borrado con historial | El producto no se eliminó por tener historial asociado | [Borrado bloqueado](capturas_issues/issue13/08-borrado-bloqueado-historial.webp) |
-| Borrado correcto | Se eliminó una fila de producto sin historial | [Borrado correcto](capturas_issues/issue13/09-borrado-correcto.webp) |
-| Persistencia | El producto insertado seguía presente tras reiniciar | [Persistencia](capturas_issues/issue13/10-persistencia-tras-reinicio.webp) |
-| Cierre de conexión | La consola mostró `Connexio tancada: true` y `BUILD SUCCESS` | [Cierre y compilación](capturas_issues/issue13/11-cierre-conexion-build-success.webp) |
+| Conexión e inventario | H2 conectado; inventario cargado | [Inventario](capturas_issue13/01-inventario-conectado.webp) |
+| Inserción | Producto de prueba insertado con stock 4 | [Inserción](capturas_issue13/02-insercion-producto.webp) |
+| Actualización | Stock cambiado de 4 a 6 | [Actualización](capturas_issue13/03-actualizacion-stock.webp) |
+| Transacción correcta | Stock cambiado de 6 a 8 y operación confirmada | [Transacción](capturas_issue13/04-transaccion-confirmada.webp) |
+| Error controlado | Se rechazó el stock negativo; permaneció en 8 | [Error controlado](capturas_issue13/05-transaccion-error-controlado.webp) |
+| Alerta sin stock bajo | Con stock 8, la aplicación indicó stock suficiente | [Stock suficiente](capturas_issue13/06-alerta-stock-suficiente.webp) |
+| Alerta de stock bajo | Con stock 4, se mostró la alerta | [Stock bajo](capturas_issue13/07-alerta-stock-bajo.webp) |
+| Borrado con historial | El producto no se eliminó por tener historial asociado | [Borrado bloqueado](capturas_issue13/08-borrado-bloqueado-historial.png) |
+| Borrado correcto | Se eliminó una fila de producto sin historial | [Borrado correcto](capturas_issue13/09-borrado-correcto.webp) |
+| Persistencia | El producto insertado seguía presente tras reiniciar | [Persistencia](capturas_issue13/10-persistencia-tras-reinicio.webp) |
+| Cierre de conexión | La consola mostró `Connexio tancada: true` y `BUILD SUCCESS` | [Cierre y compilación](capturas_issue13/11-cierre-conexion-build-success.png) |
 
 - *Commit* o *pull request*: (Finalizacion issue13)
 - Uso de IA: Se utilizó ChatGPT como apoyo para organizar la documentación. Las pruebas se realizaron en la aplicación del proyecto y sus resultados se registraron en las capturas.
-
-## Pruebas que debemos poder repetir
-
-| Caso que comprobamos | Datos o condiciones iniciales | Resultado observado | Evidencia |
-| --- | --- | --- | --- |
-| Arranque del proyecto | **[completad]** | **[completad]** | **[enlace]** |
-| Operación de modificación | **[completad]** | **[completad]** | **[enlace]** |
-| Consulta de datos | **[completad]** | **[completad]** | **[enlace]** |
-| Caso de error controlado | **[completad]** | **[completad]** | **[enlace]** |
-| Operación agrupada o transacción | **[completad]** | **[completad]** | **[enlace]** |
 
 ## Decisiones y dudas del equipo
 
