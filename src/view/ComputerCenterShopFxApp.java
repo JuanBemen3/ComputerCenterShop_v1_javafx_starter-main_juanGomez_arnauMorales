@@ -27,14 +27,26 @@ public class ComputerCenterShopFxApp extends Application {
 	}
 
 	static void startSession() throws Exception {
-		if (productService == null) {
-			productService = new ProductJdbcService();
+		try {
+			if (productService == null) {
+				productService = new ProductJdbcService();
+			}
+			FXMLLoader loader = new FXMLLoader(ComputerCenterShopFxApp.class.getResource("/view/ShopView.fxml"));
+			Parent root = loader.load();
+			ShopController controller = loader.getController();
+			controller.setProductService(productService);
+			primaryStage.setScene(new Scene(root, 1100, 680));
+		}catch (Exception e) {
+			if (productService != null) {
+				try {
+					productService.close();
+				} catch (Exception closeError) {
+					closeError.printStackTrace();
+				}
+				productService = null;
+			}
+        throw e;
 		}
-		FXMLLoader loader = new FXMLLoader(ComputerCenterShopFxApp.class.getResource("/view/ShopView.fxml"));
-		Parent root = loader.load();
-		ShopController controller = loader.getController();
-		controller.setProductService(productService);
-		primaryStage.setScene(new Scene(root, 1100, 680));
 	}
 
 	@Override

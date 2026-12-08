@@ -12,6 +12,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import model.Product;
 import service.ProductJdbcService;
+import java.sql.SQLException;
 
 public class ShopController {
 	@FXML
@@ -172,6 +173,19 @@ public class ShopController {
 	}
 
 	private void showError(Exception e) {
-		statusLabel.setText("Error: " + e.getMessage());
+		if (e instanceof NumberFormatException) {
+	        statusLabel.setText("Error de dades: introdueix un valor numeric valid.");
+
+	    } else if (e instanceof IllegalArgumentException) {
+	        statusLabel.setText("Error de validacio: " + e.getMessage());
+
+	    } else if (e instanceof SQLException) {
+	        statusLabel.setText("Error SQL: " + e.getMessage());
+
+	    } else {
+	    	statusLabel.setText("Error: " + e.getMessage());
+	    }
+		
+		e.printStackTrace();
 	}
 }
