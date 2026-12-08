@@ -63,7 +63,7 @@ Marcamos una tarea cuando la prueba y el rastro en el repositorio estén recogid
 
 ### M4 · Documentación y cierre
 
-- [ ] [RA2-ISSUE-12 · Documentar la ejecución y la configuración](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
+- [X] [RA2-ISSUE-12 · Documentar la ejecución y la configuración](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
 - [ ] [RA2-ISSUE-13 · Preparar la entrega de la práctica](issues/RA2-ISSUE-13-lliurament-practica-integradora.md)
 
 ## Registro de trabajo
@@ -209,15 +209,87 @@ Duplicad este bloque para cada *issue* que completéis. Escribid con vuestras pr
 - Explicación individual: He utilitzat try-catch per gestionar els errors i mostrar missatges segons el tipus d'excepció. Amb throw e o passant l'excepció original a SQLException es conserva la causa de l'error. Si falla la inicialització, s'intenta tancar la connexió abans de propagar l'excepció.
 - Uso de IA, si lo ha habido: Hem utilitzat ChatGPT per consultar com funciona y obre les BD el gesto H2.
 
-## Pruebas que debemos poder repetir
+## Ejecución y configuración (ISSUE 12)
 
-| Caso que comprobamos | Datos o condiciones iniciales | Resultado observado | Evidencia |
-| --- | --- | --- | --- |
-| Arranque del proyecto | **[completad]** | **[completad]** | **[enlace]** |
-| Operación de modificación | **[completad]** | **[completad]** | **[enlace]** |
-| Consulta de datos | **[completad]** | **[completad]** | **[enlace]** |
-| Caso de error controlado | **[completad]** | **[completad]** | **[enlace]** |
-| Operación agrupada o transacción | **[completad]** | **[completad]** | **[enlace]** |
+### Requisitos
+
+- JDK 25.
+- Maven.
+- JavaFX y H2 se descargan como dependencias del proyecto mediante Maven.
+
+El pom.xml configura Java 25, JavaFX 25.0.4 y el conector H2 2.2.224.
+
+### Ejecutar la aplicación
+
+Desde la carpeta raíz del proyecto, donde se encuentra pom.xml, ejecutamos el: mvn clean javafx:run.
+
+Maven compila el proyecto y abre la aplicación JavaFX. La clase de inicio es: view.ComputerCenterShopFxApp. Desde la ventana de acceso se entra en la pantalla de gestión de productos.
+
+También se puede abrir el proyecto en Eclipse como proyecto Maven y ejecutar el objetivo: javafx:run.
+
+### Base de datos
+
+La aplicación utiliza JDBC para conectarse a una base de datos relacional H2. La conexión está configurada en: src/dao/ProductDaoImplJDBC.java, con estos valores:
+
+- URL JDBC: jdbc:h2:./data/computercenter_v1_starter;AUTO_SERVER=FALSE
+- Usuario: sa
+- Contraseña: (no tiene)
+
+La ruta de la base de datos es relativa a la carpeta desde la que se inicia la aplicación. Por eso se debe ejecutar desde la raíz del proyecto. El esquema incluye las tablas: products y inventory_history.
+
+### Funcionalidad JDBC implementada
+
+Las issues de código RA2 incluyen la conexión y desconexión mediante DriverManager, la creación del esquema relacional en H2, la inserción de productos con PreparedStatement, la actualizacion del stock y la disponibilidad, y la eliminación de productos con control del caso en que tengan historial asociado.
+
+También están implementadas la consulta del inventario, la búsqueda por nombre y la conversión de filas del ResultSet en objetos Product. Las sentencias y resultados JDBC se cierran con try-with-resources.
+
+El registro de cambios de stock actualiza el producto e inserta el historial dentro de una transacción. Si las operaciones terminan correctamente, se confirman con commit; si ocurre un error, se deshacen con rollback.
+
+Para comprobar las alertas de stock, el proyecto crea el alias H2 STOCK_ALERT_LIMIT y lo llama desde JDBC mediante CallableStatement. La interfaz muestra mensajes diferenciados para errores de conexión, SQL y validación. Si falla la inicialización, se intenta cerrar la conexión.
+
+### Límites de la práctica
+
+La persistencia se realiza en una base de datos relacional H2 y el acceso a ella se hace con JDBC. El proyecto no utiliza ORM, Hibernate, ObjectDB, MongoDB, servicios externos ni archivos como sistema alternativo de persistencia principal.
+
+### RA2-ISSUE-12 · Documentar ejecución y configuración 
+
+- Estado: documentado.
+- Persona que la ha iniciado: Juan.
+- Problema inicial: El README no explicaba los requisitos, cómo ejecutar la aplicación, la configuración de JDBC y H2, las operaciones implementadas ni los límites de la práctica.
+- Decisión aplicada: Añadir al README un apartado con los requisitos y el comando de ejecución, los datos de conexión a H2, un resumen de la funcionalidad JDBC y las tecnologías fuera del alcance de RA2.
+- Cambios realizados: Se añadió el apartado «Ejecución y configuración (ISSUE 12)» al README. Incluye JDK 25, Maven, JavaFX 25.0.4, H2 2.2.224, el comando mvn clean javafx:run, la URL JDBC y las operaciones implementadas.
+- Prueba realizada: Se revisaron pom.xml y ProductDaoImplJDBC.java para contrastar las versiones, el comando de inicio y los valores de conexión descritos. También se comprobó que el apartado explica el uso de JDBC/H2 y los límites de la práctica.
+- Evidencia: README.md, apartado «Ejecución y configuración (ISSUE 12)».
+- *Commit* o *pull request*: (finalizacion issue 12)
+- Explicación individual: La documentación permite saber qué se necesita para iniciar el proyecto, cómo se conecta a H2 y qué operaciones JDBC se han implementado. También deja claro que la práctica utiliza una base de datos relacional con JDBC.
+- Uso de IA: Se utilizó ChatGPT como apoyo para redactar el apartado. La información técnica se contrastó con el pom.xml y el código del proyecto.
+
+## RA2-ISSUE-13 · Preparar la entrega de la práctica integradora
+
+- Estado: pruebas funcionales realizadas y evidencias incluidas en el repositorio.
+- Persona que la ha iniciado: Juan.
+- Problema inicial: Faltaba reunir en un mismo lugar las pruebas de funcionamiento y explicar las decisiones JDBC de la práctica.
+- Decisión aplicada: Comprobar las operaciones principales desde la aplicación JavaFX conectada a H2 y registrar los resultados con capturas.
+- Cambios realizados: Se documentan los resultados de las pruebas, las decisiones JDBC y las evidencias de la ejecución.
+- Prueba realizada: Se inició la aplicación, se conectó con H2 y se comprobó la consulta del inventario. Se insertó el producto `prueba issue 13` con precio 10 y stock 4; se actualizó el stock a 6 y después a 8 mediante una transacción. También se probó un cambio inválido de -9 unidades, que mostró un error y mantuvo el stock en 8. La alerta indicó stock suficiente con 8 unidades y stock bajo con 4. El borrado de un producto con historial fue bloqueado; otro producto sin historial se eliminó correctamente. Tras reiniciar la aplicación, el producto de prueba seguía guardado y el eliminado no reapareció. Al cerrar la aplicación, la consola mostró `Connexio tancada: true` y `BUILD SUCCESS`.
+- Evidencia:
+
+| Comprobación | Resultado | Captura |
+| --- | --- | --- |
+| Conexión e inventario | H2 conectado; inventario cargado | [Inventario](capturas_issue13/01-inventario-conectado.webp) |
+| Inserción | Producto de prueba insertado con stock 4 | [Inserción](capturas_issue13/02-insercion-producto.webp) |
+| Actualización | Stock cambiado de 4 a 6 | [Actualización](capturas_issue13/03-actualizacion-stock.webp) |
+| Transacción correcta | Stock cambiado de 6 a 8 y operación confirmada | [Transacción](capturas_issue13/04-transaccion-confirmada.webp) |
+| Error controlado | Se rechazó el stock negativo; permaneció en 8 | [Error controlado](capturas_issue13/05-transaccion-error-controlado.webp) |
+| Alerta sin stock bajo | Con stock 8, la aplicación indicó stock suficiente | [Stock suficiente](capturas_issue13/06-alerta-stock-suficiente.webp) |
+| Alerta de stock bajo | Con stock 4, se mostró la alerta | [Stock bajo](capturas_issue13/07-alerta-stock-bajo.webp) |
+| Borrado con historial | El producto no se eliminó por tener historial asociado | [Borrado bloqueado](capturas_issue13/08-borrado-bloqueado-historial.png) |
+| Borrado correcto | Se eliminó una fila de producto sin historial | [Borrado correcto](capturas_issue13/09-borrado-correcto.webp) |
+| Persistencia | El producto insertado seguía presente tras reiniciar | [Persistencia](capturas_issue13/10-persistencia-tras-reinicio.webp) |
+| Cierre de conexión | La consola mostró `Connexio tancada: true` y `BUILD SUCCESS` | [Cierre y compilación](capturas_issue13/11-cierre-conexion-build-success.png) |
+
+- *Commit* o *pull request*: (Finalizacion issue13)
+- Uso de IA: Se utilizó ChatGPT como apoyo para organizar la documentación. Las pruebas se realizaron en la aplicación del proyecto y sus resultados se registraron en las capturas.
 
 ## Decisiones y dudas del equipo
 
